@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="https://server.duinocoin.com/" />
+    <meta name="robots" content="index, follow">
+    <!-- Favicons -->
+    <meta name="theme-color" content="#EE5A24">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png?v=3">
+    <link rel="manifest" href="webminer.webmanifest?v=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="DUCO Miner">
+    <link rel="mask-icon" href="favicons/safari-pinned-tab.svg?v=3" color="#5bbad5">
+    <link rel="shortcut icon" href="favicons/favicon.ico?v=3">
+    <!-- Primary Meta Tags -->
+    <title>Official Duino-Coin web miner</title>
+    <meta name="title" content="Official Duino-Coin web miner">
+    <meta name="description" content="Official Duino-Coin online (web) miner powered by JavaScript. Use any internet-enabled device for mining.">
+    <meta name="keywords" content="duino, duinocoin, arduino, crypto, mining, blockchain, cryptocurrency">
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://server.duinocoin.com/">
+    <meta property="og:title" content="Official Duino-Coin web miner">
+    <meta property="og:description" content="Official Duino-Coin online (web) miner powered by JavaScript. Use any internet-enabled device for mining.">
+    <meta property="og:image" content="/assets/webminer.png">
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://server.duinocoin.com/">
+    <meta property="twitter:title" content="Official Duino-Coin web miner">
+    <meta property="twitter:description" content="Official Duino-Coin online (web) miner powered by JavaScript. Use any internet-enabled device for mining.">
+    <!-- CSS -->
+    <link rel="preload" href="assets/mystyles.css" as="style">
+    <link rel="stylesheet" type="text/css" href="assets/mystyles.css">
+    <!-- jQuery and Font Awesome -->
+    <link rel="preload" href="assets/js/fontawesome.js" as="script">
+    <script src="assets/js/fontawesome.js"></script>
+    <link rel="preload" href="assets/js/jquery.min.js" as="script">
+    <script src="assets/js/jquery.min.js"></script>
+    <!-- Libraries -->
+    <link rel="preload" href="assets/js/lottie.min.js" as="script">
+    <script src="assets/js/lottie.min.js"></script>
+    <link rel="preload" href="assets/js/gauge.min.js" as="script">
+    <script src="assets/js/gauge.min.js"></script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <style>
+        .button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Mobile: prevent iOS auto-zoom on focus and soften tap highlights */
+        .input {
+            font-size: 16px !important;
+        }
+
+        html {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* PWA standalone: respect notches/safe areas */
+        @media (display-mode: standalone) {
+            .section {
+                padding-top: max(3rem, env(safe-area-inset-top));
+                padding-bottom: max(3rem, env(safe-area-inset-bottom));
+            }
+        }
+
+        #installbutton {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="pageloader">
+        <div id="loader"></div>
+    </div>
+    <section class="section">
+        <div class="container">
+            <div class="box">
+                <div class="columns is-gapless">
+                    <div class="column is-narrow">
+                        <p class="title is-size-1 has-text-weight-normal">
+                            <span class="icon-text">
+                                <span id="svgContainer" class="icon is-large"></span>
+                            </span>
+                            <span class="has-text-weight-bold">Duino-Coin</span>
+                            <span>Web Miner</span>
+                            <small class="has-text-weight-light">v5.1</small>
+                        </p>
+                        <p class="subtitle is-size-6">
+                            MIT licensed &bull; 2019-2026 the Duino-Coin Project
+                            &bull; improved by
+                            <a href="https://github.com/MrEisberg">Eisberg</a>
+                            <br>This page is
+                            <span class="has-text-weight-bold">open-source</span>
+                            - you can improve it on
+                            <a href="https://github.com/revoxhere/duco-webservices">GitHub</a>
+                        </p>
+                    </div>
+                    <div class="column">
+                        <ins class="adsbygoogle has-text-centered" style="display:block" data-ad-client="ca-pub-4670059148424169" data-ad-slot="4687652378" data-ad-format="horizontal" data-full-width-responsive="false"></ins>
+                    </div>
+                </div>
+                <form class="mb-3">
+                    <div class="columns">
+                        <div class="column">
+                            <div class="control has-icons-left">
+                                <input class="input is-fullwidth has-icons" type="text" id="usernameinput" placeholder="Duino-Coin Username" name="username">
+                                <span class="icon is-left" style="color: #777">
+                                    <i class="fa fa-user"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <div class="control has-icons-left">
+                                <input class="input is-fullwidth has-icons" type="text" id="threadsinput" placeholder="Mining threads (optional)" name="threads">
+                                <span class="icon is-left" style="color: #777">
+                                    <i class="fa fa-hashtag"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <div class="control has-icons-left">
+                                <input class="input is-fullwidth has-icons" type="text" id="riginput" placeholder="Rig name (optional)" name="rigid">
+                                <span class="icon is-left" style="color: #777">
+                                    <i class="fa fa-comment"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <div class="control has-icons-left">
+                                <input class="input is-fullwidth has-icons" type="password" id="keyinput" placeholder="Mining key (if active)" name="keyinput">
+                                <span class="icon is-left" style="color: #777">
+                                    <i class="fa fa-key"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <button type="submit" class="button is-fullwidth" id="minebuttonclass">
+                                <span id="minebutton">Start mining</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <p class="notification is-info is-size-6">
+                <button class="delete" onclick="this.parentElement.style.display='none'"></button>
+                <i class="fa fa-info-circle"></i>
+                <b>Tip:</b>
+                For the best experience install this miner as an app (button below) - mining pauses or slows down when the tab or screen isn't active
+            </p>
+            <div class="columns is-multiline">
+                <div class="column">
+                    <div class="panel">
+                        <p class="panel-heading">
+                            <i class="fa fa-fw has-text-danger fa-bolt"></i>
+                            Total hashrate
+                        </p>
+                        <div class="panel-block">
+                            <div class="m-3">
+                                <div class="columns">
+                                    <div class="column"></div>
+                                    <div class="column">
+                                        <canvas id="gauge"></canvas>
+                                        <p class="title has-text-centered" id="hashrate">0</p>
+                                        <p class="subtitle has-text-centered mb-0">Calculations per second</p>
+                                    </div>
+                                    <div class="column"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="buttons">
+                        <a href="https://wallet.duinocoin.com" class="button">
+                            <img class="icon is-small" src="https://github.com/revoxhere/duino-coin/blob/master/Resources/duco.png?raw=true">
+                            <span>Duino-Coin Web Wallet</span>
+                        </a>
+                        <a href="https://github.com/revoxhere/duco-webservices" class="button">
+                            <i class="fab fa-fw fa-github icon is-small"></i>&nbsp;
+                            <span>GitHub</span>
+                        </a>
+                        <button type="button" class="button is-link" id="installbutton">
+                            <i class="fa fa-download icon is-small"></i>&nbsp;
+                            <span>Install as app</span>
+                        </button>
+                        <p class="button is-size-6 has-text-right">
+                            <span>
+                                <strong data-chronometer>00:00:00</strong>
+                                elapsed
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <div class="column is-one-third">
+                    <div class="columns is-multiline">
+                        <div class="column is-full">
+                            <div class="panel" style="height:100%">
+                                <p class="panel-heading">
+                                    <i class="fa fa-fw has-text-success fa-check"></i>
+                                    Statistics
+                                </p>
+                                <div class="panel-block">
+                                    <div class="m-3">
+                                        <div class="content">
+                                            Accepted shares:
+                                            <span id="shares">0/0</span>
+                                            (<span class="has-text-success-dark" id="sharesperc">100%</span>)<br>
+                                            Node: <span class="has-text-danger-dark" id="node">not connected</span><br>
+                                            Latency: <span class="has-text-success-dark" id="ping">0ms</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column is-full">
+                            <div class="panel" style="height:100%">
+                                <p class="panel-heading">
+                                    <i class="fa has-text-primary fa-list"></i>
+                                    Miner log
+                                </p>
+                                <div class="panel-block">
+                                    <div id="minerlog-scroll-down" style="overflow-y: scroll; word-wrap: break-word; resize: vertical; height: 10rem">
+                                        <div class="m-3">
+                                            <span class="content" id="minerlog">Awaiting input<br></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="panel" style="height:100%">
+                        <p class="panel-heading">
+                            <i class="far has-text-info fa-chart-bar"></i>
+                            Thread performance
+                        </p>
+                        <div class="panel-block">
+                            <div class="m-3">
+                                <div id="stats-per-cpu">
+                                    <section class="hero is-medium">
+                                        <div class="hero-body has-text-centered">
+                                            <div class="container">
+                                                Start mining to see thread hashrates
+                                            </div>
+                                        </div>
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a609ff77bb7c2fc5',t:'MTc5NTcwNzY5Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a609ff77bb7c2fc5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>
+const pageloader = document.getElementById('loader');
+bodymovin.loadAnimation({
+    wrapper: pageloader,
+    animType: 'svg',
+    autoplay: true,
+    loop: true,
+    path: 'assets/loader.json'
+});
+
+// Read URL parameters for auto-start
+const url = new URL(window.location.href);
+const detected_threads = navigator.hardwareConcurrency;
+const STORAGE_KEY = 'duco-webminer-settings';
+
+// Restore last-used settings when opening without URL parameters
+// (e.g. from the installed PWA's home screen icon)
+function savedSettings() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch (e) { return {}; }
+}
+
+let username = url.searchParams.get('username');
+let rigid = url.searchParams.get('rigid') || 'None';
+let miner_key = url.searchParams.get('keyinput') || '';
+let threads = parseInt(url.searchParams.get('threads'), 10);
+
+if (!username) {
+    const saved = savedSettings();
+    if (saved.username) {
+        username = saved.username;
+        rigid = saved.rigid || 'None';
+        miner_key = saved.keyinput || '';
+        threads = parseInt(saved.threads, 10);
+    }
+}
+if (isNaN(threads)) threads = detected_threads;
+
+function rememberSettings() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            username: document.getElementById('usernameinput').value,
+            rigid: document.getElementById('riginput').value,
+            keyinput: document.getElementById('keyinput').value,
+            threads: document.getElementById('threadsinput').value
+        }));
+    } catch (e) { /* private mode — settings just won't persist */ }
+}
+
+const hashrate_text = document.getElementById('hashrate');
+
+const opts = {
+    angle: 0,
+    lineWidth: 0.1,
+    radiusScale: 1,
+    pointer: {
+        length: 0.6,
+        strokeWidth: 0.05,
+        color: '#57606f'
+    },
+    limitMax: false,
+    limitMin: false,
+    colorStart: '#EF7A44',
+    strokeColor: '#747d8c',
+    highDpiSupport: true
+};
+
+const mini_opts = {
+    angle: -0.5,
+    lineWidth: 0.1,
+    radiusScale: 1,
+    pointer: {
+        length: 0,
+        strokeWidth: 0,
+        color: '#57606f'
+    },
+    limitMax: false,
+    limitMin: false,
+    colorStart: '#7bed9f',
+    strokeColor: '#747d8c',
+    highDpiSupport: false
+};
+
+const gauge = new Gauge(document.getElementById('gauge')).setOptions(opts);
+gauge.setMinValue(0);
+gauge.animationSpeed = 40;
+gauge.set(0);
+
+const minerlog = (message) => {
+    $('#minerlog').append(message);
+};
+
+const pad = (n) => String(n).padStart(2, '0');
+
+function getTime() {
+    const d = new Date();
+    return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+
+function formatHashrate(value) {
+    const num = parseFloat(value);
+    if (num >= 1000000) return (num / 1000000).toFixed(2) + ' M';
+    if (num >= 1000) return (num / 1000).toFixed(2) + ' k';
+    return num.toFixed(2);
+}
+
+function formatThreadHashrate(value) {
+    const num = parseFloat(value);
+    if (num >= 1000000) return (num / 1000000).toFixed(2) + ' MH/s';
+    if (num >= 1000) return (num / 1000).toFixed(2) + ' kH/s';
+    return num.toFixed(2) + ' H/s';
+}
+
+/* --- Mining session control: dynamic start/stop without page reloads --- */
+let miningActive = false;
+let miningWorkers = [];
+let chronometerTimer = null;
+let elapsedSeconds = 0;
+
+function startMining(user, rig, key, threadCount) {
+    if (miningActive) return;
+    if (!user) {
+        minerlog(`${getTime()} | Please enter a username first<br><br>`);
+        return;
+    }
+
+    // Clamp thread count before using it for gauge and worker setup
+    if (isNaN(threadCount)) threadCount = detected_threads;
+    if (threadCount < 1) threadCount = 1;
+    if (threadCount > 16) threadCount = 16;
+    if (threadCount > detected_threads) {
+        minerlog(`${getTime()} | You gave up more threads than you have. Using ${detected_threads} instead of ${threadCount}.<br><br>`);
+        threadCount = detected_threads;
+    }
+
+    miningActive = true;
+    document.getElementById('minebutton').innerHTML = "<i class='fa fa-stop fa-fw'></i>&nbsp;Stop mining";
+    document.getElementById('usernameinput').value = user;
+    document.getElementById('riginput').value = rig;
+    document.getElementById('keyinput').value = key;
+    document.getElementById('threadsinput').value = threadCount;
+    rememberSettings();
+    requestWakeLock();
+
+    gauge.maxValue = threadCount * 5000000;
+
+    const wallet_id = Math.floor(Math.random() * 2811);
+    let workerVer = 0;
+    let sharesCorrect = 0;
+    let totalShares = 0;
+
+    const updateShares = () => {
+        document.getElementById('shares').innerHTML = `${sharesCorrect}/${totalShares}`;
+        document.getElementById('sharesperc').innerHTML = (sharesCorrect / totalShares * 100).toFixed(0) + '%';
+    };
+
+    elapsedSeconds = 0;
+    chronometerTimer = setInterval(() => {
+        elapsedSeconds++;
+        const h = pad(Math.floor(elapsedSeconds / 3600));
+        const m = pad(Math.floor((elapsedSeconds % 3600) / 60));
+        const s = pad(elapsedSeconds % 60);
+        document.querySelector('[data-chronometer]').textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    // Initialize per-thread hashrate tracking
+    const hashrates = new Array(threadCount).fill(0);
+    const sessionGauges = [];
+
+    // Build per-thread gauges
+    document.getElementById('stats-per-cpu').innerHTML = '';
+    for (let i = 0; i < threadCount; i++) {
+        $('#stats-per-cpu').append(
+            `<div class="column" style="min-width:10rem;">
+                <div class="columns is-mobile">
+                    <div class="column is-narrow">
+                        <p class="has-text-centered chartpos">
+                            <canvas id="CPU${i}-gauge" height="50rem" width="42rem"></canvas>
+                        </p>
+                    </div>
+                    <div class="column">
+                        <p class="title is-size-5" id="CPU${i}-hashrate">0 kH/s</p>
+                        <p class="subtitle is-size-6">Thread ${i + 1}</p>
+                    </div>
+                </div>
+            </div>`
+        );
+        sessionGauges[i] = new Gauge(document.getElementById(`CPU${i}-gauge`)).setOptions(mini_opts);
+        sessionGauges[i].maxValue = 5000000;
+        sessionGauges[i].setMinValue(0);
+        sessionGauges[i].animationSpeed = 40;
+        sessionGauges[i].set(0);
+    }
+
+    const nodeEl = document.getElementById('node');
+    nodeEl.classList.remove('has-text-danger-dark');
+    nodeEl.textContent = 'master2 (HTTP)';
+    nodeEl.classList.add('has-text-success-dark');
+
+    // Spawn one Web Worker per thread
+    for (let workersAmount = 0; workersAmount < threadCount; workersAmount++) {
+        const myWorkerVer = workerVer;
+        // The ?v= query busts the Cloudflare edge cache: a cached 404 for the
+        // clean URL would otherwise be served for up to 4h. Bump it when the worker changes.
+        const socketWorker = new Worker('js/webminer/worker-k9p2.js?v=5.2');
+        console.log(`[main] Worker ${myWorkerVer} created: js/webminer/worker-k9p2.js?v=5.2`);
+        socketWorker.onerror = function(e) {
+            const msg = e.message || '(no message — worker script failed to load; check the Network tab for js/webminer/worker-k9p2.js)';
+            console.error(`[main] Worker ${myWorkerVer} ERROR: ${msg} | file: ${e.filename || '(unknown)'} | line ${e.lineno || 0}:${e.colno || 0}`);
+        };
+        socketWorker.postMessage(`Start,${user},${rig},${myWorkerVer},${wallet_id},${key},${threadCount},${window._ducoChipId || (window._ducoChipId = 'DUCOID' + Math.random().toString(16).slice(2, 10).toUpperCase())}`);
+        miningWorkers.push(socketWorker);
+        workerVer++;
+
+        socketWorker.onmessage = function(event) {
+            console.log(`[main] Worker msg:`, event.data.substring(0, 120));
+            const data = event.data.split(',');
+            const type = data[0];
+
+            if (type === 'UpdateLog') {
+                if (data[1]) {
+                    minerlog(data[1]);
+                    const logEl = document.getElementById('minerlog-scroll-down');
+                    logEl.scrollTop = logEl.scrollHeight;
+                }
+                if (data[2] !== undefined && data[3] !== undefined) {
+                    const rtt = (parseInt(data[2]) - parseInt(data[3])) / 10;
+                    if (!isNaN(rtt)) {
+                        document.getElementById('ping').innerHTML = `${Math.round(rtt)}ms`;
+                    }
+                }
+            } else if (type === 'UpdateHashrate') {
+                hashrates[data[3]] = parseFloat(data[2]).toFixed(2);
+                let finalHashrate = 0;
+                for (let i = 0; i < hashrates.length; i++) {
+                    finalHashrate += parseFloat(hashrates[i]);
+                }
+                gauge.set(finalHashrate);
+                hashrate_text.innerHTML = formatHashrate(finalHashrate);
+
+                document.getElementById('CPU' + data[3] + '-hashrate').innerHTML = formatThreadHashrate(data[2]);
+                sessionGauges[data[3]].set(data[2]);
+
+            } else if (type === 'GoodShare') {
+                totalShares++;
+                sharesCorrect++;
+                updateShares();
+
+            } else if (type === 'BadShare') {
+                totalShares++;
+                updateShares();
+
+            } else if (type === 'Error') {
+                stopMining('incorrect username');
+
+            } else if (type === 'FatalError') {
+                stopMining('worker error: ' + data.slice(1).join(','));
+            }
+        };
+    }
+}
+
+function stopMining(reason) {
+    if (!miningActive) return;
+    miningActive = false;
+
+    miningWorkers.forEach((worker) => { try { worker.terminate(); } catch (e) { } });
+    miningWorkers = [];
+
+    if (chronometerTimer) {
+        clearInterval(chronometerTimer);
+        chronometerTimer = null;
+    }
+
+    if (wakeLock) {
+        try { wakeLock.release(); } catch (e) { }
+        wakeLock = null;
+    }
+
+    gauge.set(0);
+    hashrate_text.innerHTML = '0';
+    const nodeEl = document.getElementById('node');
+    nodeEl.textContent = 'not connected';
+    nodeEl.classList.add('has-text-danger-dark');
+    nodeEl.classList.remove('has-text-success-dark');
+    document.getElementById('ping').innerHTML = '0ms';
+    document.getElementById('shares').innerHTML = '0/0';
+    document.getElementById('sharesperc').innerHTML = '100%';
+    document.getElementById('stats-per-cpu').innerHTML = `
+        <section class="hero is-medium">
+            <div class="hero-body has-text-centered">
+                <div class="container">
+                    Start mining to see thread hashrates
+                </div>
+            </div>
+        </section>`;
+
+    document.getElementById('minebutton').innerHTML = "Start mining";
+    minerlog(`${getTime()} | Mining stopped${reason ? ' - ' + reason : ''}<br><br>`);
+}
+
+// Start/stop from the form button — no page reload
+document.querySelector('form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (miningActive) {
+        stopMining();
+    } else {
+        startMining(
+            document.getElementById('usernameinput').value.trim(),
+            document.getElementById('riginput').value.trim() || 'None',
+            document.getElementById('keyinput').value,
+            parseInt(document.getElementById('threadsinput').value, 10)
+        );
+    }
+});
+
+// Auto-start from URL parameters (linked miner URLs / PWA deep links)
+if (username) {
+    startMining(username, rigid, miner_key, threads);
+}
+
+/* PWA: install prompt, wake lock, background-tab handling */
+let deferredInstallPrompt = null;
+let wakeLock = null;
+
+async function requestWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+    } catch (e) { /* denied or unsupported — mining still works */ }
+}
+
+window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    const button = document.getElementById('installbutton');
+    button.style.display = 'inline-flex';
+    button.addEventListener('click', () => {
+        if (deferredInstallPrompt) {
+            deferredInstallPrompt.prompt();
+            deferredInstallPrompt = null;
+            button.style.display = 'none';
+        }
+    });
+});
+
+document.addEventListener('visibilitychange', () => {
+    if (!miningActive) return;
+    if (document.hidden) {
+        minerlog(`${getTime()} | Tab hidden - the browser may pause or slow mining<br>`);
+    } else {
+        minerlog(`${getTime()} | Tab visible again - mining resumed<br>`);
+        requestWakeLock();
+    }
+});
+
+/* On page loaded */
+$(window).on('load', function() {
+    (adsbygoogle = window.adsbygoogle || []).push({});
+
+    $('#pageloader').fadeOut();
+
+    bodymovin.loadAnimation({
+        wrapper: document.getElementById('svgContainer'),
+        animType: 'svg',
+        autoplay: true,
+        loop: false,
+        path: 'assets/pick.json'
+    });
+
+    if ('serviceWorker' in navigator) {
+        // The ?v= query busts the Cloudflare edge cache (4h TTL): bumping it on
+        // SW changes guarantees browsers fetch the fresh script from the origin.
+        navigator.serviceWorker.register('/sw-webminer.js?v=5.0').catch((err) => {
+            console.error('[pwa] Service worker registration failed:', err);
+        });
+    }
+});
+</script>
+</html>
